@@ -1,16 +1,21 @@
 [build-system]
-requires = ["setuptools>=61.0", "tomlkit"]
-build-backend = "pep508_url_version_backend"
-backend-path = ["."]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "timestamptool"
-version = "1!0.0.1785931697"
+version = "1!0.0.1787109870"
 description = "Generate seconds timestamps"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
 ]
-dependencies = []
+dependencies = [
+    "click",
+    "asserttool @ git+https://github.com/jakeogh/asserttool@4bd23a06c2161e488415acde89c29537e6720cc1",
+    "clicktool @ git+https://github.com/jakeogh/clicktool@a9894f9d3a06701c5f73cd8b2794028042c9b420",
+    "globalverbose @ git+https://github.com/jakeogh/globalverbose@59abc758c18c0b85e9e61c1e14e5a64a81bb220e",
+    "mptool @ git+https://github.com/jakeogh/mptool@a8579325a458cc33c6a212685aa50e16a457ccf6",
+]
 license = "ISC"
 requires-python = ">=3.11"
 
@@ -34,13 +39,3 @@ timestamptool = [
     "py.typed",
 ]
 
-[tool.pep508-url-version-backend]
-dependencies-indexed = ["click", "asserttool>=1!0.0.1785542140", "clicktool>=1!0.0.1785930957", "globalverbose>=1!0.0.1784686617", "mptool>=1!0.0.1784691460"]
-dependencies-git = [
-	"click",
-	"asserttool @ git+https://github.com/jakeogh/asserttool", 
-	"clicktool @ git+https://github.com/jakeogh/clicktool", 
-	"globalverbose @ git+https://github.com/jakeogh/globalverbose", 
-	"mptool @ git+https://github.com/jakeogh/mptool"
-]
-index-urls = ["jakeogh.github.io", "pip-index"]
