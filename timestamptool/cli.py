@@ -4,9 +4,7 @@ import click
 from asserttool import ic
 from clicktool import click_add_options
 from clicktool import click_global_options
-from clicktool import tvicgvd
-from globalverbose import gvd
-from mptool import output
+from clicktool import tvic
 
 from timestamptool import get_timestamp
 
@@ -20,17 +18,15 @@ def cli(
     dict_output: bool,
     verbose: bool = False,
 ) -> None:
-    tty, verbose = tvicgvd(
+    tty, verbose = tvic(
         ctx=ctx,
         verbose=verbose,
         verbose_inf=verbose_inf,
         ic=ic,
-        gvd=gvd,
     )
 
-    output(
-        get_timestamp(),
-        reason=None,
-        dict_output=dict_output,
-        tty=tty,
-    )
+    # printed, not packed: nothing in this stack reads a wire format off this
+    # command, and --dict still names the value for a caller that asked for a
+    # mapping rather than a bare string
+    timestamp = get_timestamp()
+    print({None: timestamp} if dict_output else timestamp, flush=True)
