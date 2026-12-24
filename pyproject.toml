@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "timestamptool"
-version = "1!0.0.1798150569"
+version = "1!0.0.1798150757"
 description = "Generate seconds timestamps"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
@@ -12,7 +12,7 @@ authors = [
 dependencies = [
     "click",
     "asserttool @ git+https://github.com/jakeogh/asserttool@1d743e1ec937d78aa668fcfd8f2e8fbf0b7c5dde",
-    "clicktool @ git+https://github.com/jakeogh/clicktool@654c8b182bb8abe07e62c80531b562d5a742fdaf",
+    "clicktool @ git+https://github.com/jakeogh/clicktool@175e3d4e9621c10d2077ca3ee61fc495edcddcbb",
 ]
 license = "ISC"
 requires-python = ">=3.11"
